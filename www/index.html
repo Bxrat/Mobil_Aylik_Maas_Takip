@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E14">
+<title>Harçlık — Bütçe</title>
+<style>@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/plus-jakarta-sans-400.ttf") format("truetype")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/plus-jakarta-sans-500.ttf") format("truetype")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/plus-jakarta-sans-600.ttf") format("truetype")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/plus-jakarta-sans-700.ttf") format("truetype")}
+:root{--surface:#0B0E14;--surface-low:#121620;--surface-card:#181E2C;--outline:#1D2536;--primary:#4D6BFE;--text:#F4F5F7;--muted:#8F9CAE;--success:#00C087;--error:#FF4D4D}
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--surface);color:var(--text);font-family:"Plus Jakarta Sans",sans-serif}body{font-size:14px;line-height:1.5}button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}a{color:inherit;text-decoration:none}input{color:inherit}table{border-spacing:0}.page-screen{display:none;width:100%;min-height:100vh;min-height:100dvh;background:var(--surface)}.page-screen.is-active{display:flex}.page-screen[hidden],.overlay-screen[hidden]{display:none!important}.overlay-screen{position:fixed;inset:0;z-index:100;display:none;background:rgb(0 0 0 / .65)}.overlay-screen.is-open{display:flex}.sheet-overlay{align-items:flex-end;justify-content:center}.sheet-overlay>div{width:100%;max-width:560px;max-height:85vh;max-height:85dvh;overflow-y:auto;background:var(--surface);border-radius:24px 24px 0 0}.drawer-overlay{justify-content:flex-start}.drawer-overlay dialog[open]{position:relative;inset:auto;width:min(18rem,88vw);height:100%;min-height:0;max-height:none;margin:0;padding:24px;background:var(--surface-low);color:var(--text);border:0;overflow-y:auto}.dialog-overlay{align-items:center;justify-content:center;padding:20px}.dialog-overlay>div{width:min(100%,24rem)}.overlay-screen svg{flex:none;width:1em;height:1em}.has-open-overlay{overflow:hidden}[role=button]{cursor:pointer}button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}input{max-width:100%}.page-screen li{list-style:none}.page-screen ul{margin:0;padding:0}.page-screen table{width:100%}.page-screen td,.page-screen th{vertical-align:middle}.page-screen tbody tr{border-top:1px solid rgb(29 37 54 / .4)}#ana_ekran main{justify-content:center}#drawer nav a{display:flex}#drawer ul{list-style:none;margin:0;padding:0}#new-transaction form,#edit-transaction form{padding-bottom:max(24px,env(safe-area-inset-bottom))}#new-transaction header,#edit-transaction header{position:sticky;top:0;background:var(--surface);z-index:1}#drawer .material-symbols-outlined,#debt-options .material-symbols-outlined{color:var(--primary)}
+[class~="absolute"]{position:absolute}
+[class~="fixed"]{position:fixed}
+[class~="relative"]{position:relative}
+[class~="-z-10"]{z-index:-10}
+[class~="z-10"]{z-index:10}
+[class~="z-20"]{z-index:20}
+[class~="inset-0"]{inset:0}
+[class~="inset-y-0"]{top:0;bottom:0}
+[class~="left-0"]{left:0}
+[class~="m-0"]{margin:0}
+[class~="flex"]{display:flex}
+[class~="inline-flex"]{display:inline-flex}
+[class~="grid"]{display:grid}
+[class~="flex-col"]{flex-direction:column}
+[class~="flex-1"]{flex:1 1 0%}
+[class~="flex-shrink-0"]{flex-shrink:0}
+[class~="items-center"]{align-items:center}
+[class~="items-stretch"]{align-items:stretch}
+[class~="self-stretch"]{align-self:stretch}
+[class~="justify-between"]{justify-content:space-between}
+[class~="justify-center"]{justify-content:center}
+[class~="justify-end"]{justify-content:flex-end}
+[class~="grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+[class~="grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+[class~="w-full"]{width:100%}
+[class~="w-1.5"]{width:0.375rem}
+[class~="w-7"]{width:1.75rem}
+[class~="w-8"]{width:2rem}
+[class~="w-9"]{width:2.25rem}
+[class~="w-10"]{width:2.5rem}
+[class~="w-28"]{width:7rem}
+[class~="w-72"]{width:18rem}
+[class~="h-1"]{height:0.25rem}
+[class~="h-1.5"]{height:0.375rem}
+[class~="h-7"]{height:1.75rem}
+[class~="h-8"]{height:2rem}
+[class~="h-9"]{height:2.25rem}
+[class~="h-10"]{height:2.5rem}
+[class~="h-20"]{height:5rem}
+[class~="h-full"]{height:100%}
+[class~="min-h-[884px]"]{min-height:884px}
+[class~="h-[884px]"]{height:884px}
+[class~="max-h-[884px]"]{max-height:884px}
+[class~="max-h-[751px]"]{max-height:85vh}
+[class~="max-w-sm"]{max-width:24rem}
+[class~="overflow-hidden"]{overflow:hidden}
+[class~="overflow-y-auto"]{overflow-y:auto}
+[class~="pointer-events-none"]{pointer-events:none}
+[class~="select-none"]{user-select:none}
+[class~="cursor-pointer"]{cursor:pointer}
+[class~="text-center"]{text-align:center}
+[class~="text-left"]{text-align:left}
+[class~="text-right"]{text-align:right}
+[class~="uppercase"]{text-transform:uppercase}
+[class~="tracking-wider"]{letter-spacing:.05em}
+[class~="tabular-nums"]{font-variant-numeric:tabular-nums}
+[class~="leading-none"]{line-height:1}
+[class~="leading-tight"]{line-height:1.25}
+[class~="leading-relaxed"]{line-height:1.625}
+[class~="font-bold"]{font-weight:700}
+[class~="font-semibold"]{font-weight:600}
+[class~="font-medium"]{font-weight:500}
+[class~="font-normal"]{font-weight:400}
+[class~="border-collapse"]{border-collapse:collapse}
+[class~="group"]{}
+[class~="opacity-30"]{opacity:.3}
+[class~="opacity-35"]{opacity:.35}
+[class~="outline-none"]{outline:none}
+[class~="shadow-sm"]{box-shadow:0 1px 2px rgb(0 0 0 / .18)}
+[class~="shadow-2xl"]{box-shadow:0 25px 50px -12px rgb(0 0 0 / .5)}
+[class~="rounded"]{border-radius:.25rem}
+[class~="rounded-full"]{border-radius:9999px}
+[class~="rounded-md"]{border-radius:16px}
+[class~="rounded-lg"]{border-radius:20px}
+[class~="rounded-xl"]{border-radius:24px}
+[class~="rounded-t-2xl"]{border-radius:24px 24px 0 0}
+[class~="duration-state-change"]{transition-duration:120ms}
+[class~="ease-state-change"]{transition-timing-function:ease-out}
+[class~="transition-colors"]{transition:color 120ms ease-out,background-color 120ms ease-out,border-color 120ms ease-out}
+[class~="transition-transform"]{transition:transform 120ms ease-out}
+[class~="gap-gutter-xs"]{gap:4px}
+[class~="gap-gutter-sm"]{gap:8px}
+[class~="gap-gutter-md"]{gap:16px}
+[class~="gap-gutter-lg"]{gap:24px}
+[class~="gap-gutter-xl"]{gap:32px}
+[class~="gap-0.5"]{gap:2px}
+[class~="gap-1"]{gap:4px}
+[class~="gap-1.5"]{gap:6px}
+[class~="gap-2"]{gap:8px}
+[class~="gap-2.5"]{gap:10px}
+[class~="gap-3"]{gap:12px}
+[class~="gap-3.5"]{gap:14px}
+[class~="gap-4"]{gap:16px}
+[class~="gap-5"]{gap:20px}
+[class~="p-gutter-xs"]{padding:4px}
+[class~="p-gutter-sm"]{padding:8px}
+[class~="p-gutter-md"]{padding:16px}
+[class~="p-gutter-lg"]{padding:24px}
+[class~="p-gutter-xl"]{padding:32px}
+[class~="p-page-margin"]{padding:20px}
+[class~="p-section"]{padding:40px}
+[class~="p-0.5"]{padding:2px}
+[class~="p-1"]{padding:4px}
+[class~="p-1.5"]{padding:6px}
+[class~="p-2"]{padding:8px}
+[class~="p-2.5"]{padding:10px}
+[class~="p-3"]{padding:12px}
+[class~="p-3.5"]{padding:14px}
+[class~="p-4"]{padding:16px}
+[class~="p-5"]{padding:20px}
+[class~="px-gutter-xs"]{padding-left:4px; padding-right:4px}
+[class~="px-gutter-sm"]{padding-left:8px; padding-right:8px}
+[class~="px-gutter-md"]{padding-left:16px; padding-right:16px}
+[class~="px-gutter-lg"]{padding-left:24px; padding-right:24px}
+[class~="px-gutter-xl"]{padding-left:32px; padding-right:32px}
+[class~="px-page-margin"]{padding-left:20px; padding-right:20px}
+[class~="px-section"]{padding-left:40px; padding-right:40px}
+[class~="px-0.5"]{padding-left:2px; padding-right:2px}
+[class~="px-1"]{padding-left:4px; padding-right:4px}
+[class~="px-1.5"]{padding-left:6px; padding-right:6px}
+[class~="px-2"]{padding-left:8px; padding-right:8px}
+[class~="px-2.5"]{padding-left:10px; padding-right:10px}
+[class~="px-3"]{padding-left:12px; padding-right:12px}
+[class~="px-3.5"]{padding-left:14px; padding-right:14px}
+[class~="px-4"]{padding-left:16px; padding-right:16px}
+[class~="px-5"]{padding-left:20px; padding-right:20px}
+[class~="py-gutter-xs"]{padding-top:4px; padding-bottom:4px}
+[class~="py-gutter-sm"]{padding-top:8px; padding-bottom:8px}
+[class~="py-gutter-md"]{padding-top:16px; padding-bottom:16px}
+[class~="py-gutter-lg"]{padding-top:24px; padding-bottom:24px}
+[class~="py-gutter-xl"]{padding-top:32px; padding-bottom:32px}
+[class~="py-page-margin"]{padding-top:20px; padding-bottom:20px}
+[class~="py-section"]{padding-top:40px; padding-bottom:40px}
+[class~="py-0.5"]{padding-top:2px; padding-bottom:2px}
+[class~="py-1"]{padding-top:4px; padding-bottom:4px}
+[class~="py-1.5"]{padding-top:6px; padding-bottom:6px}
+[class~="py-2"]{padding-top:8px; padding-bottom:8px}
+[class~="py-2.5"]{padding-top:10px; padding-bottom:10px}
+[class~="py-3"]{padding-top:12px; padding-bottom:12px}
+[class~="py-3.5"]{padding-top:14px; padding-bottom:14px}
+[class~="py-4"]{padding-top:16px; padding-bottom:16px}
+[class~="py-5"]{padding-top:20px; padding-bottom:20px}
+[class~="pt-gutter-xs"]{padding-top:4px}
+[class~="pt-gutter-sm"]{padding-top:8px}
+[class~="pt-gutter-md"]{padding-top:16px}
+[class~="pt-gutter-lg"]{padding-top:24px}
+[class~="pt-gutter-xl"]{padding-top:32px}
+[class~="pt-page-margin"]{padding-top:20px}
+[class~="pt-section"]{padding-top:40px}
+[class~="pt-0.5"]{padding-top:2px}
+[class~="pt-1"]{padding-top:4px}
+[class~="pt-1.5"]{padding-top:6px}
+[class~="pt-2"]{padding-top:8px}
+[class~="pt-2.5"]{padding-top:10px}
+[class~="pt-3"]{padding-top:12px}
+[class~="pt-3.5"]{padding-top:14px}
+[class~="pt-4"]{padding-top:16px}
+[class~="pt-5"]{padding-top:20px}
+[class~="pb-gutter-xs"]{padding-bottom:4px}
+[class~="pb-gutter-sm"]{padding-bottom:8px}
+[class~="pb-gutter-md"]{padding-bottom:16px}
+[class~="pb-gutter-lg"]{padding-bottom:24px}
+[class~="pb-gutter-xl"]{padding-bottom:32px}
+[class~="pb-page-margin"]{padding-bottom:20px}
+[class~="pb-section"]{padding-bottom:40px}
+[class~="pb-0.5"]{padding-bottom:2px}
+[class~="pb-1"]{padding-bottom:4px}
+[class~="pb-1.5"]{padding-bottom:6px}
+[class~="pb-2"]{padding-bottom:8px}
+[class~="pb-2.5"]{padding-bottom:10px}
+[class~="pb-3"]{padding-bottom:12px}
+[class~="pb-3.5"]{padding-bottom:14px}
+[class~="pb-4"]{padding-bottom:16px}
+[class~="pb-5"]{padding-bottom:20px}
+[class~="pl-gutter-xs"]{padding-left:4px}
+[class~="pl-gutter-sm"]{padding-left:8px}
+[class~="pl-gutter-md"]{padding-left:16px}
+[class~="pl-gutter-lg"]{padding-left:24px}
+[class~="pl-gutter-xl"]{padding-left:32px}
+[class~="pl-page-margin"]{padding-left:20px}
+[class~="pl-section"]{padding-left:40px}
+[class~="pl-0.5"]{padding-left:2px}
+[class~="pl-1"]{padding-left:4px}
+[class~="pl-1.5"]{padding-left:6px}
+[class~="pl-2"]{padding-left:8px}
+[class~="pl-2.5"]{padding-left:10px}
+[class~="pl-3"]{padding-left:12px}
+[class~="pl-3.5"]{padding-left:14px}
+[class~="pl-4"]{padding-left:16px}
+[class~="pl-5"]{padding-left:20px}
+[class~="pr-gutter-xs"]{padding-right:4px}
+[class~="pr-gutter-sm"]{padding-right:8px}
+[class~="pr-gutter-md"]{padding-right:16px}
+[class~="pr-gutter-lg"]{padding-right:24px}
+[class~="pr-gutter-xl"]{padding-right:32px}
+[class~="pr-page-margin"]{padding-right:20px}
+[class~="pr-section"]{padding-right:40px}
+[class~="pr-0.5"]{padding-right:2px}
+[class~="pr-1"]{padding-right:4px}
+[class~="pr-1.5"]{padding-right:6px}
+[class~="pr-2"]{padding-right:8px}
+[class~="pr-2.5"]{padding-right:10px}
+[class~="pr-3"]{padding-right:12px}
+[class~="pr-3.5"]{padding-right:14px}
+[class~="pr-4"]{padding-right:16px}
+[class~="pr-5"]{padding-right:20px}
+[class~="mt-gutter-xs"]{margin-top:4px}
+[class~="mt-gutter-sm"]{margin-top:8px}
+[class~="mt-gutter-md"]{margin-top:16px}
+[class~="mt-gutter-lg"]{margin-top:24px}
+[class~="mt-gutter-xl"]{margin-top:32px}
+[class~="mt-page-margin"]{margin-top:20px}
+[class~="mt-section"]{margin-top:40px}
+[class~="mt-0.5"]{margin-top:2px}
+[class~="mt-1"]{margin-top:4px}
+[class~="mt-1.5"]{margin-top:6px}
+[class~="mt-2"]{margin-top:8px}
+[class~="mt-2.5"]{margin-top:10px}
+[class~="mt-3"]{margin-top:12px}
+[class~="mt-3.5"]{margin-top:14px}
+[class~="mt-4"]{margin-top:16px}
+[class~="mt-5"]{margin-top:20px}
+[class~="mb-gutter-xs"]{margin-bottom:4px}
+[class~="mb-gutter-sm"]{margin-bottom:8px}
+[class~="mb-gutter-md"]{margin-bottom:16px}
+[class~="mb-gutter-lg"]{margin-bottom:24px}
+[class~="mb-gutter-xl"]{margin-bottom:32px}
+[class~="mb-page-margin"]{margin-bottom:20px}
+[class~="mb-section"]{margin-bottom:40px}
+[class~="mb-0.5"]{margin-bottom:2px}
+[class~="mb-1"]{margin-bottom:4px}
+[class~="mb-1.5"]{margin-bottom:6px}
+[class~="mb-2"]{margin-bottom:8px}
+[class~="mb-2.5"]{margin-bottom:10px}
+[class~="mb-3"]{margin-bottom:12px}
+[class~="mb-3.5"]{margin-bottom:14px}
+[class~="mb-4"]{margin-bottom:16px}
+[class~="mb-5"]{margin-bottom:20px}
+[class~="mr-gutter-xs"]{margin-right:4px}
+[class~="mr-gutter-sm"]{margin-right:8px}
+[class~="mr-gutter-md"]{margin-right:16px}
+[class~="mr-gutter-lg"]{margin-right:24px}
+[class~="mr-gutter-xl"]{margin-right:32px}
+[class~="mr-page-margin"]{margin-right:20px}
+[class~="mr-section"]{margin-right:40px}
+[class~="mr-0.5"]{margin-right:2px}
+[class~="mr-1"]{margin-right:4px}
+[class~="mr-1.5"]{margin-right:6px}
+[class~="mr-2"]{margin-right:8px}
+[class~="mr-2.5"]{margin-right:10px}
+[class~="mr-3"]{margin-right:12px}
+[class~="mr-3.5"]{margin-right:14px}
+[class~="mr-4"]{margin-right:16px}
+[class~="mr-5"]{margin-right:20px}
+[class~="bg-light-primary"]{background-color:#4D6BFE}
+[class~="text-light-primary"]{color:#4D6BFE}
+[class~="text-bright-primary"]{color:#8198FF}
+[class~="border-light-primary"]{border-color:#4D6BFE}
+[class~="bg-light-on-primary"]{background-color:#FFFFFF}
+[class~="text-light-on-primary"]{color:#FFFFFF}
+[class~="border-light-on-primary"]{border-color:#FFFFFF}
+[class~="bg-light-primary-container"]{background-color:#1E2640}
+[class~="text-light-primary-container"]{color:#1E2640}
+[class~="border-light-primary-container"]{border-color:#1E2640}
+[class~="bg-light-on-primary-container"]{background-color:#9DB2FF}
+[class~="text-light-on-primary-container"]{color:#9DB2FF}
+[class~="border-light-on-primary-container"]{border-color:#9DB2FF}
+[class~="bg-light-secondary"]{background-color:#2C3545}
+[class~="text-light-secondary"]{color:#2C3545}
+[class~="border-light-secondary"]{border-color:#2C3545}
+[class~="bg-light-on-secondary"]{background-color:#FFFFFF}
+[class~="text-light-on-secondary"]{color:#FFFFFF}
+[class~="border-light-on-secondary"]{border-color:#FFFFFF}
+[class~="bg-light-surface"]{background-color:#0B0E14}
+[class~="text-light-surface"]{color:#0B0E14}
+[class~="border-light-surface"]{border-color:#0B0E14}
+[class~="bg-light-on-surface"]{background-color:#F4F5F7}
+[class~="text-light-on-surface"]{color:#F4F5F7}
+[class~="border-light-on-surface"]{border-color:#F4F5F7}
+[class~="bg-light-surface-container-low"]{background-color:#121620}
+[class~="text-light-surface-container-low"]{color:#121620}
+[class~="border-light-surface-container-low"]{border-color:#121620}
+[class~="bg-light-surface-container"]{background-color:#181E2C}
+[class~="text-light-surface-container"]{color:#181E2C}
+[class~="border-light-surface-container"]{border-color:#181E2C}
+[class~="bg-light-surface-container-high"]{background-color:#222A3D}
+[class~="text-light-surface-container-high"]{color:#222A3D}
+[class~="border-light-surface-container-high"]{border-color:#222A3D}
+[class~="bg-light-on-surface-variant"]{background-color:#8F9CAE}
+[class~="text-light-on-surface-variant"]{color:#8F9CAE}
+[class~="border-light-on-surface-variant"]{border-color:#8F9CAE}
+[class~="bg-light-outline"]{background-color:#2B3448}
+[class~="text-light-outline"]{color:#2B3448}
+[class~="border-light-outline"]{border-color:#2B3448}
+[class~="bg-light-outline-variant"]{background-color:#1D2536}
+[class~="text-light-outline-variant"]{color:#1D2536}
+[class~="border-light-outline-variant"]{border-color:#1D2536}
+[class~="bg-success"]{background-color:#00C087}
+[class~="text-success"]{color:#00C087}
+[class~="border-success"]{border-color:#00C087}
+[class~="bg-error"]{background-color:#FF4D4D}
+[class~="text-error"]{color:#FF4D4D}
+[class~="border-error"]{border-color:#FF4D4D}
+[class~="bg-black/40"]{background-color:rgb(0 0 0 / .40)}
+[class~="bg-black/60"]{background-color:rgb(0 0 0 / .60)}
+[class~="bg-black/65"]{background-color:rgb(0 0 0 / .65)}
+[class~="bg-light-surface-container/50"]{background-color:rgb(24 30 44 / .50)}
+[class~="text-light-on-surface-variant/70"]{color:rgb(143 156 174 / .70)}
+[class~="border-light-outline-variant/50"]{border-color:rgb(29 37 54 / .50)}
+[class~="border-light-outline-variant/60"]{border-color:rgb(29 37 54 / .60)}
+[class~="divide-light-outline-variant/40"]{border-color:rgb(29 37 54 / .40)}
+[class~="text-display-lg-mobile"]{font-size:34px}
+[class~="text-headline-lg"]{font-size:34px}
+[class~="text-headline-lg-mobile"]{font-size:24px}
+[class~="text-title-lg"]{font-size:20px}
+[class~="text-title-md"]{font-size:16px}
+[class~="text-title-sm"]{font-size:14px}
+[class~="text-body-lg"]{font-size:16px}
+[class~="text-body-md"]{font-size:14px}
+[class~="text-body-sm"]{font-size:14px}
+[class~="text-label-lg"]{font-size:14px}
+[class~="text-label-md"]{font-size:12px}
+[class~="text-label-sm"]{font-size:11px}
+[class~="text-label-xs"]{font-size:11px}
+[class~="text-[10px]"]{font-size:10px}
+[class~="text-[11px]"]{font-size:11px}
+[class~="text-[13px]"]{font-size:13px}
+[class~="text-[15px]"]{font-size:15px}
+[class~="text-[17px]"]{font-size:17px}
+[class~="text-[18px]"]{font-size:18px}
+[class~="text-[20px]"]{font-size:20px}
+[class~="text-[22px]"]{font-size:22px}
+[class~="text-[26px]"]{font-size:26px}
+[class~="font-display"]{font-family:"Plus Jakarta Sans",sans-serif}
+[class~="font-headline"]{font-family:"Plus Jakarta Sans",sans-serif}
+[class~="font-title"]{font-family:"Plus Jakarta Sans",sans-serif}
+[class~="font-body"]{font-family:"Plus Jakarta Sans",sans-serif}
+[class~="font-label"]{font-family:"Plus Jakarta Sans",sans-serif}
+[class~="pl-10"]{padding-left:2.5rem}
+[class~="pl-6"]{padding-left:1.5rem}
+[class~="left-2.5"]{left:10px}
+[class~="left-4"]{left:16px}
+[class~="border"]{border-width:1px;border-style:solid}
+[class~="border-b"]{border-width:0 0 1px;border-style:solid}
+[class~="border-t"]{border-width:1px 0 0;border-style:solid}
+[class~="border-r"]{border-width:0 1px 0 0;border-style:solid}
+[class~="border-x"]{border-width:0 1px;border-style:solid}
+[class~="gap-0.5"]{gap:2px}
+[class~="gap-1"]{gap:4px}
+[class~="gap-1.5"]{gap:6px}
+[class~="gap-2"]{gap:8px}
+[class~="gap-2.5"]{gap:10px}
+[class~="gap-3"]{gap:12px}
+[class~="gap-4"]{gap:16px}
+[class~="bg-light-surface-container"]:background-color:#181E2C{hover}
+[class~="bg-light-surface-container-high"]:background-color:#222A3D{hover}
+[class~="bg-light-surface-container/30"]:background-color:rgb(24 30 44 / .3){hover}
+[class~="bg-light-surface-container/50"]:background-color:rgb(24 30 44 / .5){hover}
+[class~="bg-light-primary/90"]:background-color:rgb(77 107 254 / .9){hover}
+[class~="text-light-primary"]:color:#4D6BFE{hover}
+[class~="text-light-on-surface"]:color:#F4F5F7{hover}
+[class~="text-error"]:color:#FF4D4D{hover}
+[class~="opacity-90"]:opacity:.9{hover}
+[class~="scale-95"]:transform:scale(.95){active}
+[class~="translate-x-0.5"]:transform:translateX(2px){group-hover}
+[class~="border-light-primary"]:border-color:#4D6BFE{focus}
+[class~="ring-0"]:box-shadow:none{focus}
+[class~="ring-1"]:box-shadow:0 0 0 1px #4D6BFE{focus}
+[class~="ring-light-primary"]:--tw-ring-color:#4D6BFE{focus}
+[class~="outline"]:outline:2px solid currentColor{focus-visible}
+[class~="outline-2"]:outline-width:2px{focus-visible}
+[class~="outline-light-primary"]:outline-color:#4D6BFE{focus-visible}
+[class~="opacity-50"]:opacity:.5{disabled}
+[class~="text-light-on-surface-variant/50"]:color:rgb(143 156 174 / .5){placeholder}
+[class~="divide-y"] > :not(:first-child){border-top:1px solid rgb(29 37 54 / .4)}
+[class~="material-symbols-outlined"]{display:inline-flex;width:1em;height:1em;line-height:1;overflow:hidden;vertical-align:middle}</style>
+<style>
+.page-screen{max-width:480px;margin:0 auto}
+button{background:transparent}
+[data-segment-group="transaction-type"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;margin-bottom:8px;border:1px solid var(--outline);border-radius:16px;background:var(--surface-low)}
+[data-segment-group="transaction-type"] button{width:100%;min-width:0;padding:7px 4px;border-radius:12px;font-size:11px;line-height:14px;white-space:nowrap;transition:background-color 120ms ease-out,color 120ms ease-out}
+[data-segment-group="transaction-type"] button[aria-pressed="true"]{background:var(--primary);color:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .18)}
+</style>
+</head>
+<body>
+<main id="app">
+<section id="ana_ekran" class="page-screen bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col justify-between" data-screen="ana_ekran" aria-hidden="false">
+<!-- Üst Bar -->
+  <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+    <!-- COMPONENT: button-icon -->
+    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menüyü aç" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+      <span class="material-symbols-outlined text-title-lg">menu</span>
+    </button>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="flex-1 px-page-margin flex flex-col justify-center gap-gutter-xl pb-gutter-lg">
+
+    <!-- Bakiye Alanı (Odak Noktası) -->
+    <section class="flex flex-col items-center text-center gap-gutter-sm">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Kalan Ana Para</span>
+      <span class="font-label text-[11px] leading-tight text-light-on-surface-variant">(Aylık Sabit Harcamalar Düşülmüş Halde)</span>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">₺4.250</h1>
+
+      <!-- Alt Bilgi Satırı -->
+      <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md w-full max-w-sm">
+        <div class="flex flex-col items-center gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="font-label text-[11px] leading-tight text-light-on-surface-variant">Güncel Ay Borcu</span>
+          <span data-design-text-token="title-md" class="font-title text-title-sm text-bright-primary tabular-nums">₺450</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs text-center px-1">
+          <span data-design-text-token="label-sm" class="font-label text-[11px] leading-tight text-light-on-surface-variant">Kalan Günler Limiti</span>
+          <span data-design-text-token="title-md" class="font-title text-title-sm text-success tabular-nums font-semibold">₺210<span class="text-[10px] text-light-on-surface-variant font-normal">/gün</span></span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="font-label text-[11px] leading-tight text-light-on-surface-variant">Toplam Birikim</span>
+          <span data-design-text-token="title-md" class="font-title text-title-sm text-light-primary tabular-nums">₺1.750</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limit ve Harcama Kartları -->
+    <section class="flex flex-col gap-gutter-md">
+      <!-- Yan yana 2 Kart: Bugün Harcanan (Sol) + Kalan Günlük Limit (Sağ) -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-1.5">
+          <h2 data-design-text-token="body-md" class="font-body text-[13px] leading-tight text-light-on-surface-variant">Bugün Harcanan</h2>
+          <span data-design-text-token="title-md" class="font-title text-[17px] text-light-on-surface tabular-nums font-semibold">₺145</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col items-center justify-center text-center gap-1.5">
+          <h2 data-design-text-token="body-md" class="font-body text-[13px] leading-tight text-light-on-surface-variant">Kalan Günlük Limit</h2>
+          <span data-design-text-token="title-md" class="font-title text-[17px] text-light-primary tabular-nums font-semibold">₺185</span>
+        </article>
+      </div>
+
+      <!-- Hızlı Eylem Butonu -->
+      <!-- COMPONENT: button-with-icon -->
+      <button data-action="quick-meal" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+        <span data-design-text-token="label-lg">Öğle yemeğini yemekhanede yedim</span>
+      </button>
+    </section>
+
+    <!-- Aylık Sabit Harcamalarım Tablosu -->
+    <section class="flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-label-lg text-light-primary">receipt_long</span>
+          <h2 data-design-text-token="title-md" class="font-title text-[15px] font-semibold text-light-on-surface">Aylık Sabit Harcamalarım</h2>
+        </div>
+        <a href="../settings/SabitHarcamalariDuzenle.html" aria-label="Sabit harcamaları düzenle" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+        </a>
+      </div>
+
+      <!-- Tablo / Liste Kartı -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant/60 bg-light-surface-container/50">
+              <th class="py-2 px-3 font-label text-[11px] text-light-on-surface-variant uppercase tracking-wider font-medium">Harcama</th>
+              <th class="py-2 px-3 text-right font-label text-[11px] text-light-on-surface-variant uppercase tracking-wider font-medium">Tutar</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-sm">
+            <tr data-fixed-expense="Kira / Yurt" class="hover:bg-light-surface-container/30 transition-colors">
+              <td class="py-2 px-3 text-light-on-surface flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+                <span>Kira / Yurt</span>
+              </td>
+              <td class="py-2 px-3 text-right text-light-on-surface font-medium tabular-nums">₺4.500</td>
+            </tr>
+            <tr data-fixed-expense="Telefon Faturası" class="hover:bg-light-surface-container/30 transition-colors">
+              <td class="py-2 px-3 text-light-on-surface flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+                <span>Telefon Faturası</span>
+              </td>
+              <td class="py-2 px-3 text-right text-light-on-surface font-medium tabular-nums">₺240</td>
+            </tr>
+            <tr data-fixed-expense="Abonelikler (Spotify/Netflix)" class="hover:bg-light-surface-container/30 transition-colors">
+              <td class="py-2 px-3 text-light-on-surface flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+                <span>Abonelikler (Spotify/Netflix)</span>
+              </td>
+              <td class="py-2 px-3 text-right text-light-on-surface font-medium tabular-nums">₺180</td>
+            </tr>
+            <tr data-fixed-expense="Ulaşım / Akbil Kartı" class="hover:bg-light-surface-container/30 transition-colors">
+              <td class="py-2 px-3 text-light-on-surface flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+                <span>Ulaşım / Akbil Kartı</span>
+              </td>
+              <td class="py-2 px-3 text-right text-light-on-surface font-medium tabular-nums">₺320</td>
+            </tr>
+            <tr data-fixed-expense="İnternet Faturası" class="hover:bg-light-surface-container/30 transition-colors">
+              <td class="py-2 px-3 text-light-on-surface flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
+                <span>İnternet Faturası</span>
+              </td>
+              <td class="py-2 px-3 text-right text-light-on-surface font-medium tabular-nums">₺290</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Alt Aksiyon Kutucukları (Sabit Alt Alan) -->
+  <footer class="px-page-margin pb-gutter-xl pt-gutter-sm flex flex-col gap-gutter-md">
+    <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+      <!-- 1. Para Ekleme (Sol) -->
+      <!-- COMPONENT: card-interactive-2 -->
+      <div role="button" tabindex="0" data-transaction-type="income" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col items-center justify-center gap-gutter-sm rounded-lg bg-light-surface-container p-gutter-md text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high active:scale-95 cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface text-center">Para Ekle</span>
+      </div>
+
+      <!-- 2. Harcama (Orta) -->
+      <!-- COMPONENT: card-interactive-2 -->
+      <div role="button" tabindex="0" data-transaction-type="expense" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col items-center justify-center gap-gutter-sm rounded-lg bg-light-primary-container p-gutter-md text-light-on-primary-container transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high active:scale-95 cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">payments</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container text-center">Harcama</span>
+      </div>
+
+      <!-- 3. Yatırım (Sağ) -->
+      <!-- COMPONENT: card-interactive-2 -->
+      <div role="button" tabindex="0" data-transaction-type="investment" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col items-center justify-center gap-gutter-sm rounded-lg bg-light-surface-container p-gutter-md text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high active:scale-95 cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">trending_up</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface text-center">Yatırım</span>
+      </div>
+    </div>
+
+    <!-- Hızlı Banka / Yatırım Uygulama Bağlantıları -->
+    <div class="grid grid-cols-3 gap-gutter-xs">
+      <button type="button" data-launch-app="com.getmidas.app" class="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change active:scale-95 text-center">
+        <span class="material-symbols-outlined text-body-md text-light-primary">open_in_new</span>
+        <span class="font-label text-[11px] leading-tight text-light-on-surface font-medium">Midas&#39;ı Aç</span>
+      </button>
+
+      <button type="button" data-launch-app="com.ziraat.ziraatmobil" class="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change active:scale-95 text-center">
+        <span class="material-symbols-outlined text-body-md text-light-primary">account_balance</span>
+        <span class="font-label text-[11px] leading-tight text-light-on-surface font-medium">Ziraat&#39;i Aç</span>
+      </button>
+
+      <button type="button" data-launch-app="com.ykb.android" class="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change active:scale-95 text-center">
+        <span class="material-symbols-outlined text-body-md text-light-primary">account_balance_wallet</span>
+        <span class="font-label text-[11px] leading-tight text-light-on-surface font-medium">Yapı Kredi&#39;yi Aç</span>
+      </button>
+    </div>
+  </footer>
+</section>
+
+<section id="ge_mi_i_lemler" class="page-screen bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-screen="ge_mi_i_lemler" aria-hidden="true" hidden>
+<!-- Üst Bar -->
+  <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-sm">
+    <!-- COMPONENT: button-icon -->
+    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+      <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+    </button>
+    <button type="button" aria-label="Menüyü aç" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Geçmiş İşlemler</h1>
+  </header>
+
+  <!-- İşlem Listesi -->
+  <main class="flex-1 px-page-margin pb-gutter-xl">
+    <!-- COMPONENT: list-trailing-action -->
+    <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="w-full flex flex-col gap-gutter-sm">
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="İşlemi sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Yemekhane</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">16 Kas, 12:35</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">-₺45</span>
+          <button type="button" aria-label="İşlemi düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </div>
+      </li>
+
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="İşlemi sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kahve</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">16 Kas, 09:40</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">-₺100</span>
+          <button type="button" aria-label="İşlemi düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </div>
+      </li>
+
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="İşlemi sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Yatırım Aktarımı</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">15 Kas, 18:10</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">₺500</span>
+          <button type="button" aria-label="İşlemi düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </div>
+      </li>
+
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="İşlemi sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Para Ekleme</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">14 Kas, 14:20</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-success tabular-nums">+₺750</span>
+          <button type="button" aria-label="İşlemi düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </div>
+      </li>
+
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="İşlemi sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">delete</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Market</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">13 Kas, 19:05</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">-₺230</span>
+          <button type="button" aria-label="İşlemi düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+  </main>
+</section>
+
+<section id="ge_en_aydan_bor_lar" class="page-screen bg-light-surface text-light-on-surface font-body h-[884px] max-h-[884px] flex flex-col justify-between overflow-hidden" data-screen="ge_en_aydan_bor_lar" aria-hidden="true" hidden>
+<!-- Üst Bar -->
+  <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant/60 flex-shrink-0">
+    <div class="flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+      </button>
+      <button type="button" aria-label="Menüyü aç" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Geçen Aydan Borçlar</h1>
+    </div>
+
+    <!-- Yeni Borç Ekleme Butonu -->
+    <button type="button" data-add-item="debt" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary-container text-light-primary hover:bg-light-surface-container-high transition-colors text-label-sm font-medium border border-light-outline-variant">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      <span>Borç Ekle</span>
+    </button>
+  </header>
+
+  <!-- Borç Listesi (Geçmiş İşlemler Stili) -->
+  <main class="flex-1 px-page-margin py-gutter-md overflow-y-auto">
+    <ul class="w-full flex flex-col gap-gutter-sm">
+
+      <!-- Borç 1 -->
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="Borcu düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kredi Kartı Ekstresi</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Önceki ay kalan bakiye</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">₺250</span>
+          <a href="BorcSilmeOnayi.html" aria-label="Borcu sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+          </a>
+        </div>
+      </li>
+
+      <!-- Borç 2 -->
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="Borcu düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Arkadaşa Borç (Ali)</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Öğle yemeği ortak ödeme</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">₺120</span>
+          <button type="button" aria-label="Borcu sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+          </button>
+        </div>
+      </li>
+
+      <!-- Borç 3 -->
+      <li class="flex items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-md">
+        <button type="button" aria-label="Borcu düzenle" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+        </button>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Aidat Kalanı</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ekim ayı bina gideri</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">₺80</span>
+          <button type="button" aria-label="Borcu sil" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+          </button>
+        </div>
+      </li>
+
+    </ul>
+  </main>
+
+  <!-- En Altta Sabit Toplam Borç Bilgisi -->
+  <footer class="px-page-margin pb-gutter-xl pt-gutter-sm border-t border-light-outline-variant/60 bg-light-surface-container-low flex-shrink-0">
+    <div class="p-3.5 rounded-lg bg-light-surface-container border border-light-outline-variant flex items-center justify-between">
+      <div class="flex flex-col gap-0.5">
+        <span class="font-label text-label-sm text-light-on-surface-variant font-medium">Toplam Kalan Borç</span>
+        <span class="font-label text-[11px] text-light-on-surface-variant/70">Ana ekrandaki borç tutarı</span>
+      </div>
+      <span class="font-display text-[26px] leading-none text-light-primary tabular-nums font-bold">₺450</span>
+    </div>
+  </footer>
+</section>
+
+<section id="para_ayarlamas" class="page-screen bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col justify-between" data-screen="para_ayarlamas" aria-hidden="true" hidden>
+<div>
+    <!-- Üst Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-sm">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+      </button>
+      <button type="button" aria-label="Menüyü aç" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Para Ayarlaması</h1>
+    </header>
+
+    <!-- Form Alanları -->
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ay Başındaki Para Bilgisi</span>
+        <input id="monthly-starting-money" type="text" inputmode="decimal" value="₺6.000" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+      </label>
+
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Şu Ana Kadar Biriktirilen Para Bilgisi</span>
+        <input id="initial-savings" type="text" inputmode="decimal" value="₺1.750" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+      </label>
+
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="number" class="flex flex-col gap-gutter-sm w-full">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dönem Başlangıç Günü</span>
+        <input id="period-start-day" type="number" inputmode="numeric" min="1" max="31" value="1" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+      </label>
+
+      <section class="flex flex-col gap-gutter-sm rounded-lg bg-light-primary-container border border-light-outline-variant p-gutter-md">
+        <h2 class="font-title text-title-md text-light-on-primary-container">Ay Ortasında Devam Et</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Ay başındaki girişi unuttuysanız bugünkü kalan paranızı yazın. Bu tutardan sonraki işlemler hesaplanır; sabit harcamaları ödendi olarak işaretlediğinizde ana paranızdan düşer, günlük limitten düşmez.</p>
+        <label for="current-balance-checkpoint" class="font-label text-label-md text-light-on-surface">Bugünkü kalan paranız</label>
+        <input id="current-balance-checkpoint" type="text" inputmode="decimal" value="₺0" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+        <p id="balance-checkpoint-status" class="font-label text-label-sm text-light-on-surface-variant"></p>
+        <button data-action="save-balance-checkpoint" type="button" class="w-full inline-flex items-center justify-center rounded-md bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors hover:opacity-90">
+          Bu bakiyeden devam et
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Kaydet Butonu -->
+  <footer class="px-page-margin pb-gutter-xl pt-gutter-md">
+    <!-- COMPONENT: button-primary -->
+    <button data-action="save-settings" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-md bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary disabled:opacity-50">
+      <span data-design-text-token="label-lg">Kaydet</span>
+    </button>
+  </footer>
+</section>
+
+<section id="sabit_harcamalar_d_zenle" class="page-screen bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col justify-between" data-screen="sabit_harcamalar_d_zenle" aria-hidden="true" hidden>
+<!-- Üst Bar -->
+  <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant/60">
+    <div class="flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+      </button>
+      <button type="button" aria-label="Menüyü aç" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <div>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sabit Harcamalar</h1>
+        <p class="font-label text-label-xs text-light-on-surface-variant">Ana tablodaki kalemler</p>
+      </div>
+    </div>
+    
+    <!-- Yeni Kalem Ekle Butonu -->
+    <button type="button" data-add-item="fixed-expense" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant text-light-primary hover:bg-light-surface-container-high transition-colors text-label-sm font-medium">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      <span>Ekle</span>
+    </button>
+  </header>
+
+  <!-- Liste / Düzenleme Alanı -->
+  <main class="flex-1 px-page-margin py-gutter-md overflow-y-auto flex flex-col gap-gutter-sm">
+    <p class="font-label text-label-sm text-light-on-surface-variant px-1">
+      Kalemleri düzenleyebilir, silebilir veya ödendi olarak işaretleyebilirsiniz:
+    </p>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <!-- Kalem 1 -->
+      <div data-fixed-expense-edit="Kira / Yurt" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" aria-label="Sabit harcamayı düzenle" data-fixed-expense-name="Kira / Yurt" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button type="button" aria-label="Kalemi sil" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+          </button>
+        </div>
+        <span class="flex-1 min-w-0 text-body-sm text-light-on-surface truncate">Kira / Yurt</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <span data-fixed-expense-amount class="font-medium tabular-nums text-body-sm text-light-on-surface">₺4.500</span>
+          <button type="button" aria-label="Harcama ödendi" data-fixed-expense-name="Kira / Yurt" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-success/10 text-success hover:bg-success/20 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">check</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kalem 2 -->
+      <div data-fixed-expense-edit="Telefon Faturası" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" aria-label="Sabit harcamayı düzenle" data-fixed-expense-name="Telefon Faturası" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+          <button type="button" aria-label="Kalemi sil" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+        </div>
+        <span class="flex-1 min-w-0 text-body-sm text-light-on-surface truncate">Telefon Faturası</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <span data-fixed-expense-amount class="font-medium tabular-nums text-body-sm text-light-on-surface">₺240</span>
+          <button type="button" aria-label="Harcama ödendi" data-fixed-expense-name="Telefon Faturası" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-success/10 text-success hover:bg-success/20 transition-colors"><span class="material-symbols-outlined text-[20px]">check</span></button>
+        </div>
+      </div>
+
+      <!-- Kalem 3 -->
+      <div data-fixed-expense-edit="Abonelikler (Spotify/Netflix)" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" aria-label="Sabit harcamayı düzenle" data-fixed-expense-name="Abonelikler (Spotify/Netflix)" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+          <button type="button" aria-label="Kalemi sil" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+        </div>
+        <span class="flex-1 min-w-0 text-body-sm text-light-on-surface truncate">Abonelikler (Spotify/Netflix)</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <span data-fixed-expense-amount class="font-medium tabular-nums text-body-sm text-light-on-surface">₺180</span>
+          <button type="button" aria-label="Harcama ödendi" data-fixed-expense-name="Abonelikler (Spotify/Netflix)" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-success/10 text-success hover:bg-success/20 transition-colors"><span class="material-symbols-outlined text-[20px]">check</span></button>
+        </div>
+      </div>
+
+      <!-- Kalem 4 -->
+      <div data-fixed-expense-edit="Ulaşım / Akbil Kartı" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" aria-label="Sabit harcamayı düzenle" data-fixed-expense-name="Ulaşım / Akbil Kartı" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+          <button type="button" aria-label="Kalemi sil" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+        </div>
+        <span class="flex-1 min-w-0 text-body-sm text-light-on-surface truncate">Ulaşım / Akbil Kartı</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <span data-fixed-expense-amount class="font-medium tabular-nums text-body-sm text-light-on-surface">₺320</span>
+          <button type="button" aria-label="Harcama ödendi" data-fixed-expense-name="Ulaşım / Akbil Kartı" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-success/10 text-success hover:bg-success/20 transition-colors"><span class="material-symbols-outlined text-[20px]">check</span></button>
+        </div>
+      </div>
+
+      <!-- Kalem 5 -->
+      <div data-fixed-expense-edit="İnternet Faturası" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" aria-label="Sabit harcamayı düzenle" data-fixed-expense-name="İnternet Faturası" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+          <button type="button" aria-label="Kalemi sil" class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-error hover:bg-light-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+        </div>
+        <span class="flex-1 min-w-0 text-body-sm text-light-on-surface truncate">İnternet Faturası</span>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <span data-fixed-expense-amount class="font-medium tabular-nums text-body-sm text-light-on-surface">₺290</span>
+          <button type="button" aria-label="Harcama ödendi" data-fixed-expense-name="İnternet Faturası" class="w-8 h-8 inline-flex items-center justify-center rounded-full bg-success/10 text-success hover:bg-success/20 transition-colors"><span class="material-symbols-outlined text-[20px]">check</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toplam Bilgisi -->
+    <div class="mt-2 p-3 rounded-lg bg-light-surface-container flex items-center justify-between border border-light-outline-variant/50">
+      <span class="font-label text-label-md text-light-on-surface-variant">Toplam Sabit Gider</span>
+      <span class="font-title text-title-md text-light-primary tabular-nums font-semibold">₺5.530</span>
+    </div>
+  </main>
+
+  <!-- Alt Buton (Değişiklikleri Kaydet) -->
+  <footer class="px-page-margin pb-gutter-xl pt-gutter-sm border-t border-light-outline-variant/60 bg-light-surface">
+    <button type="button" data-action="save-fixed-expenses" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg font-medium transition-colors hover:bg-light-primary/90 active:scale-95 shadow-sm">
+      <span class="material-symbols-outlined text-title-md">check</span>
+      <span>Değişiklikleri Kaydet</span>
+    </button>
+  </footer>
+</section>
+
+<section id="drawer" class="overlay-screen drawer-overlay" aria-hidden="true" hidden><dialog data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-left-01-title" class="fixed inset-y-0 left-0 z-20 m-0 min-h-[884px] w-72 bg-light-surface-container-low text-light-on-surface p-gutter-lg border-r border-light-outline-variant flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between mb-gutter-xl pt-gutter-xs">
+      <h2 id="drawer-left-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Menü</h2>
+      <button type="button" aria-label="Menüyü kapat" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg">close</span>
+      </button>
+    </header>
+
+    <!-- COMPONENT: list-interactive -->
+    <nav aria-label="Ana menü" class="w-full">
+      <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+        <li>
+          <a href="../history/GecmisIslemler.html" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">history</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Geçmiş İşlemler</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/SabitHarcamalariDuzenle.html" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Aylık Harcamaları Düzenle</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/ParaAyarlamasi.html" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">tune</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Para Ayarlaması</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/GecenAydanBorclar.html" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Geçen Aydan Borç</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </dialog></section>
+
+<section id="new-transaction" class="overlay-screen sheet-overlay" aria-hidden="true" hidden>
+<!-- Alttan Açılan Pencere (Bottom Sheet) -->
+  <div class="w-full bg-light-surface rounded-t-2xl border-t border-light-outline-variant shadow-2xl flex flex-col max-h-[751px] transition-transform" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+    
+    <!-- Çekme Çubuğu (Drag Handle) -->
+    <div class="pt-3 pb-1 flex justify-center items-center">
+      <div class="w-10 h-1 bg-light-outline-variant rounded-full"></div>
+    </div>
+
+    <!-- Başlık ve Kapat Butonu -->
+    <header class="px-page-margin pt-2 pb-3 flex items-center justify-between border-b border-light-outline-variant">
+      <div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Yeni İşlem Ekle</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Harcama, para ekleme veya yatırım</p>
+      </div>
+      <button type="button" aria-label="Kapat" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <!-- Form İçeriği -->
+    <form data-form="transaction" class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+      <!-- İşlem Türü Seçimi (Segmented) -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">İşlem Türü</label>
+        <div role="group" aria-label="İşlem türü" data-segment-group="transaction-type" class="grid grid-cols-3 gap-2 bg-light-surface-container-low p-1.5 rounded-lg border border-light-outline-variant">
+          <!-- Seçili: Harcama -->
+          <button type="button" data-segment-option="expense" aria-pressed="true" class="py-1.5 rounded-md font-label text-label-sm text-center font-medium bg-light-primary text-light-on-primary shadow-sm transition-colors">
+            Harcama
+          </button>
+          <button type="button" data-segment-option="income" aria-pressed="false" class="py-1.5 rounded-md font-label text-label-sm text-center font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Para Ekle
+          </button>
+          <button type="button" data-segment-option="investment" aria-pressed="false" class="py-1.5 rounded-md font-label text-label-sm text-center font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Yatırım
+          </button>
+        </div>
+      </div>
+
+      <!-- Tutar Girişi ve Para Birimi Seçimi -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="amount" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tutar ve Para Birimi</label>
+        <div class="flex items-center gap-2">
+          <!-- Tutar Giriş Barı -->
+          <div class="relative flex-1 flex items-center">
+            <span data-currency-symbol class="absolute left-4 font-display text-title-lg text-light-on-surface-variant font-medium">₺</span>
+            <input id="amount" name="amount" type="number" step="0.01" placeholder="0" value="120" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-4 py-3 font-display text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+          </div>
+
+          <!-- TL / Dolar Seçici (Segmented Toggle) -->
+          <div role="group" aria-label="Para birimi" data-segment-group="currency" class="flex bg-light-surface-container border border-light-outline-variant rounded-md p-1 self-stretch items-center">
+            <button type="button" data-segment-option="try" aria-pressed="true" class="px-3 py-2 rounded font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-sm transition-colors">
+              ₺ TL
+            </button>
+            <button type="button" data-segment-option="usd" aria-pressed="false" class="px-3 py-2 rounded font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              $ USD
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- İşlem İsmi / Açıklama -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">İşlem İsmi</label>
+        <input id="title" name="title" type="text" placeholder="Örn: Market alışverişi, Maaş, Fon alımı" value="Kahve &amp; Atıştırmalık" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/50 focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+      </div>
+
+      <!-- Kaydet Aksiyonu -->
+      <div class="pt-gutter-sm">
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-md bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg font-medium transition-colors duration-state-change ease-state-change hover:bg-light-primary/90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md">check</span>
+          <span>İşlemi Kaydet</span>
+        </button>
+      </div>
+
+    </form>
+  </div></section>
+
+<section id="add-item" class="overlay-screen sheet-overlay" aria-hidden="true" hidden>
+  <div class="w-full bg-light-surface rounded-t-2xl border-t border-light-outline-variant shadow-2xl flex flex-col max-h-[751px]">
+    <div class="pt-3 pb-1 flex justify-center items-center">
+      <div class="w-10 h-1 bg-light-outline-variant rounded-full"></div>
+    </div>
+
+    <header class="px-page-margin pt-2 pb-3 flex items-center justify-between border-b border-light-outline-variant">
+      <div>
+        <h2 id="add-item-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kalem Ekle</h2>
+        <p id="add-item-description" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tutar ve isim bilgilerini girin</p>
+      </div>
+      <button type="button" aria-label="Kapat" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <form data-form="add-item" class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="add-item-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">İşlem İsmi</label>
+        <input id="add-item-name" name="name" type="text" placeholder="Örn: Elektrik faturası" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="add-item-amount" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tutar ve Para Birimi</label>
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 flex items-center">
+            <span data-currency-symbol class="absolute left-4 font-display text-title-lg text-light-on-surface-variant font-medium">₺</span>
+            <input id="add-item-amount" name="amount" type="number" step="0.01" placeholder="0" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-4 py-3 font-display text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+          </div>
+          <div role="group" aria-label="Para birimi" data-segment-group="currency" class="flex bg-light-surface-container border border-light-outline-variant rounded-md p-1 self-stretch items-center">
+            <button type="button" data-segment-option="try" aria-pressed="true" class="px-3 py-2 rounded font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-sm transition-colors">₺ TL</button>
+            <button type="button" data-segment-option="usd" aria-pressed="false" class="px-3 py-2 rounded font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors">$ USD</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-md bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg font-medium transition-colors hover:bg-light-primary/90 active:scale-95 shadow-sm">
+        <span class="material-symbols-outlined text-title-md">check</span>
+        <span>Ekle</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<section id="confirm-delete-fixed-expense" class="overlay-screen dialog-overlay" aria-hidden="true" hidden>
+  <div class="w-full max-w-sm rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 shadow-2xl flex flex-col gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+        <span class="material-symbols-outlined text-[22px]">delete</span>
+      </div>
+      <div>
+        <h3 id="confirm-delete-title" class="font-title text-title-md text-light-on-surface font-semibold">Harcamayı Sil</h3>
+        <p id="confirm-delete-fixed-expense-name" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+    </div>
+    <p id="confirm-delete-description" class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">Bu sabit harcamayı silmek istediğinize emin misiniz?</p>
+    <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <button type="button" data-confirm-delete-item="cancel" class="flex-1 py-3 rounded-md border border-light-outline-variant bg-light-surface-container text-light-on-surface font-label text-label-md font-medium hover:bg-light-surface-container-high transition-colors">Vazgeç</button>
+      <button type="button" data-confirm-delete-item="yes" class="flex-1 py-3 rounded-md bg-error text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-colors">Sil</button>
+    </div>
+  </div>
+</section>
+
+<section id="confirm-fixed-expense" class="overlay-screen dialog-overlay" aria-hidden="true" hidden>
+  <div class="w-full max-w-sm rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 shadow-2xl flex flex-col gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center text-success">
+        <span class="material-symbols-outlined text-[22px]">check_circle</span>
+      </div>
+      <div>
+        <h3 class="font-title text-title-md text-light-on-surface font-semibold">Harcamayı Onayla</h3>
+        <p id="confirm-fixed-expense-name" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+    </div>
+    <p class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">Bu harcamanın ödendiğine emin misiniz?</p>
+    <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <button type="button" data-confirm-fixed-expense="no" class="flex-1 py-3 rounded-md border border-light-outline-variant bg-light-surface-container text-light-on-surface font-label text-label-md font-medium hover:bg-light-surface-container-high transition-colors">Hayır</button>
+      <button type="button" data-confirm-fixed-expense="yes" class="flex-1 py-3 rounded-md bg-success text-light-on-primary font-label text-label-md font-semibold hover:opacity-90 transition-colors">Evet</button>
+    </div>
+  </div>
+</section>
+
+<section id="edit-transaction" class="overlay-screen sheet-overlay" aria-hidden="true" hidden>
+<!-- Alttan Açılan Düzenleme Penceresi (Bottom Sheet) -->
+  <div class="w-full bg-light-surface rounded-t-2xl border-t border-light-outline-variant shadow-2xl flex flex-col max-h-[751px]" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+    
+    <!-- Çekme Çubuğu -->
+    <div class="pt-3 pb-1 flex justify-center items-center">
+      <div class="w-10 h-1 bg-light-outline-variant rounded-full"></div>
+    </div>
+
+    <!-- Başlık ve Kapat Butonu -->
+    <header class="px-page-margin pt-2 pb-3 flex items-center justify-between border-b border-light-outline-variant">
+      <div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">İşlemi Düzenle</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">16 Kas, 12:35 tarihinde kaydedildi</p>
+      </div>
+      <button type="button" aria-label="Kapat" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <!-- Düzenleme Formu -->
+    <form data-form="edit-transaction" class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+      <!-- İşlem İsmi -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="edit-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">İşlem İsmi</label>
+        <input id="edit-title" name="title" type="text" value="Yemekhane" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+      </div>
+
+      <!-- Tutar Girişi ve Para Birimi -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="edit-amount" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tutar ve Para Birimi</label>
+        <div class="flex items-center gap-2">
+          <!-- Tutar Barı -->
+          <div class="relative flex-1 flex items-center">
+            <span data-currency-symbol class="absolute left-4 font-display text-title-lg text-light-on-surface-variant font-medium">₺</span>
+            <input id="edit-amount" name="amount" type="number" step="0.01" value="45" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-4 py-3 font-display text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+          </div>
+
+          <!-- TL / USD Seçici -->
+          <div role="group" aria-label="Para birimi" data-segment-group="currency" class="flex bg-light-surface-container border border-light-outline-variant rounded-md p-1 self-stretch items-center">
+            <button type="button" data-segment-option="try" aria-pressed="true" class="px-3 py-2 rounded font-label text-label-sm font-semibold bg-light-primary text-light-on-primary shadow-sm transition-colors">
+              ₺ TL
+            </button>
+            <button type="button" data-segment-option="usd" aria-pressed="false" class="px-3 py-2 rounded font-label text-label-sm font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              $ USD
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Aksiyon Butonları (Vazgeç / Güncellemeleri Kaydet) -->
+      <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="flex-1 inline-flex items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-3 font-label text-label-lg font-medium transition-colors hover:bg-light-surface-container active:scale-95">
+          Vazgeç
+        </button>
+
+        <button type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-md bg-light-primary text-light-on-primary px-gutter-md py-3 font-label text-label-lg font-medium transition-colors hover:bg-light-primary/90 active:scale-95 shadow-sm">
+          <span class="material-symbols-outlined text-title-md">check</span>
+          <span>Güncelle</span>
+        </button>
+      </div>
+
+    </form>
+  </div></section>
+
+<section id="debt-options" class="overlay-screen dialog-overlay" aria-hidden="true" hidden><div class="w-full max-w-sm rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 shadow-2xl flex flex-col gap-4">
+    
+    <!-- Başlık ve İkon -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+        <span class="material-symbols-outlined text-[22px]">delete_sweep</span>
+      </div>
+      <div>
+        <h3 class="font-title text-title-md text-light-on-surface font-semibold">Borcu Kaldır</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Kredi Kartı Ekstresi • ₺250</p>
+      </div>
+    </div>
+
+    <p class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+      Bu borç kaydını neden kaldırmak istiyorsunuz?
+    </p>
+
+    <!-- Seçenek Butonları -->
+    <div class="flex flex-col gap-2.5 pt-1">
+      
+      <!-- 1. Buton: Borç Ödendi -->
+      <button type="button" data-debt-action="paid" class="w-full flex items-center justify-between px-4 py-3 rounded-md bg-light-surface-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors active:scale-95 group text-left">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-success text-[22px]">check_circle</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface font-semibold">Borç Ödendi</span>
+            <span class="font-label text-[11px] text-light-on-surface-variant">Ödeme yapıldı, borç sıfırlandı</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[18px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+      </button>
+
+      <!-- 2. Buton: Yanlış Giriş -->
+      <button type="button" data-debt-action="dismiss" class="w-full flex items-center justify-between px-4 py-3 rounded-md bg-light-surface-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors active:scale-95 group text-left">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-error text-[22px]">cancel</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface font-semibold">Yanlış Giriş</span>
+            <span class="font-label text-[11px] text-light-on-surface-variant">Hatalı kaydedildi, listeden sil</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[18px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+      </button>
+
+    </div>
+
+    <!-- Vazgeç Butonu -->
+    <div class="pt-2 border-t border-light-outline-variant/60">
+      <button type="button" class="w-full py-2.5 rounded-md text-center font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container/50 transition-colors">
+        Vazgeç
+      </button>
+    </div>
+
+  </div></section>
+</main>
+<script src="app.js?v=7" defer></script>
+<script src="ui.js?v=14" defer></script>
+</body>
+</html>

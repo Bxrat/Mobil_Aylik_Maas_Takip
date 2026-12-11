@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ayarlaması — Bütçe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#00C087',
+        'on-success': '#000000',
+        'error': '#FF4D4D',
+        'on-error': '#FFFFFF',
+        /* Midas Dark Palette */
+        'light-primary': '#4D6BFE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E2640',
+        'light-on-primary-container': '#9DB2FF',
+        'light-secondary': '#2C3545',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#0B0E14',
+        'light-on-surface': '#F4F5F7',
+        'light-surface-container-low': '#121620',
+        'light-surface-container': '#181E2C',
+        'light-surface-container-high': '#222A3D',
+        'light-on-surface-variant': '#8F9CAE',
+        'light-outline': '#2B3448',
+        'light-outline-variant': '#1D2536',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div>
+    <!-- Üst Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-sm">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Geri dön" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Para Ayarlaması</h1>
+    </header>
+
+    <!-- Form Alanları -->
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ay Başındaki Para Bilgisi</span>
+        <input type="text" inputmode="decimal" value="₺6.000" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+      </label>
+
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm w-full">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Şu Ana Kadar Biriktirilen Para Bilgisi</span>
+        <input type="text" inputmode="decimal" value="₺1.750" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+      </label>
+
+      <section class="flex flex-col gap-gutter-sm rounded-lg bg-light-primary-container border border-light-outline-variant p-gutter-md">
+        <h2 class="font-title text-title-md text-light-on-primary-container">Ay Ortasında Devam Et</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Ay başındaki girişi unuttuysanız bugünkü kalan paranızı yazın. Bu tutardan sonraki işlemler hesaplanır; sabit harcamaları ödendi olarak işaretlediğinizde ana paranızdan düşer, günlük limitten düşmez.</p>
+        <label for="current-balance-checkpoint" class="font-label text-label-md text-light-on-surface">Bugünkü kalan paranız</label>
+        <input id="current-balance-checkpoint" type="text" inputmode="decimal" value="₺0" class="w-full rounded-md bg-light-surface-container-low border border-light-outline px-gutter-md py-gutter-md font-title text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+        <p id="balance-checkpoint-status" class="font-label text-label-sm text-light-on-surface-variant"></p>
+        <button data-action="save-balance-checkpoint" type="button" class="w-full inline-flex items-center justify-center rounded-md bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors hover:opacity-90">
+          Bu bakiyeden devam et
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Kaydet Butonu -->
+  <footer class="px-page-margin pb-gutter-xl pt-gutter-md">
+    <!-- COMPONENT: button-primary -->
+    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-md bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary disabled:opacity-50">
+      <span data-design-text-token="label-lg">Kaydet</span>
+    </button>
+  </footer>
+
+
+
+</body></html>

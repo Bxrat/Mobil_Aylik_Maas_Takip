@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borç Kapatma — Bütçe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#00C087',
+        'on-success': '#000000',
+        'error': '#FF4D4D',
+        'on-error': '#FFFFFF',
+        /* Midas Dark Palette */
+        'light-primary': '#4D6BFE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E2640',
+        'light-on-primary-container': '#9DB2FF',
+        'light-secondary': '#2C3545',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#0B0E14',
+        'light-on-surface': '#F4F5F7',
+        'light-surface-container-low': '#121620',
+        'light-surface-container': '#181E2C',
+        'light-surface-container-high': '#222A3D',
+        'light-on-surface-variant': '#8F9CAE',
+        'light-outline': '#2B3448',
+        'light-outline-variant': '#1D2536',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-black/60 font-body min-h-[884px] flex items-center justify-center p-page-margin relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Arka Plan Görünümü -->
+  <div class="fixed inset-0 -z-10 bg-light-surface opacity-35 pointer-events-none"></div>
+
+  <!-- Açılır Pencere (Modal Kartı) -->
+  <div class="w-full max-w-sm rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 shadow-2xl flex flex-col gap-4">
+    
+    <!-- Başlık ve İkon -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+        <span class="material-symbols-outlined text-[22px]">delete_sweep</span>
+      </div>
+      <div>
+        <h3 class="font-title text-title-md text-light-on-surface font-semibold">Borcu Kaldır</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Kredi Kartı Ekstresi • ₺250</p>
+      </div>
+    </div>
+
+    <p class="font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+      Bu borç kaydını neden kaldırmak istiyorsunuz?
+    </p>
+
+    <!-- Seçenek Butonları -->
+    <div class="flex flex-col gap-2.5 pt-1">
+      
+      <!-- 1. Buton: Borç Ödendi -->
+      <button type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-md bg-light-surface-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors active:scale-95 group text-left">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-success text-[22px]">check_circle</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface font-semibold">Borç Ödendi</span>
+            <span class="font-label text-[11px] text-light-on-surface-variant">Ödeme yapıldı, borç sıfırlandı</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[18px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+      </button>
+
+      <!-- 2. Buton: Yanlış Giriş -->
+      <button type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-md bg-light-surface-container border border-light-outline-variant hover:bg-light-surface-container-high transition-colors active:scale-95 group text-left">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-error text-[22px]">cancel</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface font-semibold">Yanlış Giriş</span>
+            <span class="font-label text-[11px] text-light-on-surface-variant">Hatalı kaydedildi, listeden sil</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[18px] group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+      </button>
+
+    </div>
+
+    <!-- Vazgeç Butonu -->
+    <div class="pt-2 border-t border-light-outline-variant/60">
+      <button type="button" class="w-full py-2.5 rounded-md text-center font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container/50 transition-colors">
+        Vazgeç
+      </button>
+    </div>
+
+  </div>
+
+
+
+</body></html>
