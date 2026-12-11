@@ -29,7 +29,7 @@ Hesap, reklam ya da internet bağlantısı gerektirmiyor. Tüm veriler sadece te
 
 ### Hazır APK ile
 
-Releases sayfasındaki APK dosyasını indirip telefona kur. Bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
+Releases sayfasındaki APK dosyasını indirip telefona kurman yeterli. Bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
 
 ### Kaynak koddan derleme
 
