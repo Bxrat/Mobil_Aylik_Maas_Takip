@@ -5,9 +5,9 @@ Aylık harçlığını ya da bütçeni takip etmek için yaptığım basit bir A
 Hesap, reklam ya da internet bağlantısı gerektirmiyor. Tüm veriler sadece telefonunda tutulur.
 
 <p>
-  <img src="reddit-ekran-goruntuleri/01-ana-ekran-ust.png" width="230" alt="Ana ekran">
-  <img src="reddit-ekran-goruntuleri/04-gecmis-islemler.png" width="230" alt="Geçmiş işlemler">
-  <img src="reddit-ekran-goruntuleri/05-sabit-harcamalar.png" width="230" alt="Sabit harcamalar">
+  <img src="ekran-goruntuleri/ana-ekran.png" width="230" alt="Ana ekran">
+  <img src="ekran-goruntuleri/yeni-islem.png" width="230" alt="Yeni işlem ekleme">
+  <img src="ekran-goruntuleri/gecmis-islemler.png" width="230" alt="Geçmiş işlemler">
 </p>
 
 ## Özellikler
